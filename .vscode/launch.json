@@ -1,0 +1,67 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Download Data",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/download_data.py",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Preprocess Data",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/preprocess.py",
+      "args": ["--config", "${workspaceFolder}/configs/preprocess.json"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Train GRU",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/train_gru.py",
+      "args": ["--config", "${workspaceFolder}/configs/train_gru.json"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Evaluate GRU",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/evaluate.py",
+      "args": ["--config", "${workspaceFolder}/configs/evaluate_gru.json"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Generate GRU Samples",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/generate.py",
+      "args": ["--config", "${workspaceFolder}/configs/generate_gru.json"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Generate Continue GRU",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/generate.py",
+      "args": ["--config", "${workspaceFolder}/configs/generate_continue_gru.json"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Generate Acrostic GRU",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/generate.py",
+      "args": ["--config", "${workspaceFolder}/configs/generate_acrostic_gru.json"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Full Pipeline Check",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main_check.py",
+      "console": "integratedTerminal"
+    }
+  ]
+}

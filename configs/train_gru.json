@@ -1,0 +1,26 @@
+{
+  "experiment_name": "gru_baseline",
+  "train_path": "data/processed/train.json",
+  "valid_path": "data/processed/valid.json",
+  "vocab_path": "data/processed/vocab.json",
+  "checkpoint_dir": "checkpoints",
+  "best_checkpoint_path": "checkpoints/gru_best.pt",
+  "log_path": "outputs/logs/train_gru_log.csv",
+  "loss_curve_path": "outputs/figures/gru_loss_curve.png",
+  "model": {
+    "embedding_dim": 256,
+    "hidden_dim": 512,
+    "num_layers": 2,
+    "dropout": 0.2
+  },
+  "train": {
+    "batch_size": 128,
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "early_stop_patience": 5,
+    "device": "auto",
+    "random_seed": 42
+  }
+}

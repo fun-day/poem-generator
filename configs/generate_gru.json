@@ -1,0 +1,10 @@
+{
+  "checkpoint_path": "checkpoints/gru_best.pt",
+  "vocab_path": "data/processed/vocab.json",
+  "output_path": "outputs/samples/gru_samples.txt",
+  "num_samples": 10,
+  "max_chars": 28,
+  "temperature": 1.0,
+  "top_k": 20,
+  "device": "auto"
+}

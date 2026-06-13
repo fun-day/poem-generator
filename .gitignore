@@ -1,0 +1,62 @@
+# Python cache / build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS noise
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test / tooling cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Raw and processed datasets
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model checkpoints
+checkpoints/*
+!checkpoints/.gitkeep
+
+# Generated outputs
+outputs/logs/*
+outputs/figures/*
+outputs/metrics/*
+outputs/samples/*
+!outputs/logs/.gitkeep
+!outputs/figures/.gitkeep
+!outputs/metrics/.gitkeep
+!outputs/samples/.gitkeep
+
+# Large model/data files if created elsewhere
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.npy
+*.npz

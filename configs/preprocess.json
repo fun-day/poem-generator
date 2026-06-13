@@ -1,0 +1,15 @@
+{
+  "raw_path": "data/raw/chinese_poem.txt",
+  "processed_dir": "data/processed",
+  "qiyan_path": "data/processed/qiyan_jueju.json",
+  "train_path": "data/processed/train.json",
+  "valid_path": "data/processed/valid.json",
+  "test_path": "data/processed/test.json",
+  "vocab_path": "data/processed/vocab.json",
+  "meta_path": "data/processed/meta.json",
+  "train_ratio": 0.8,
+  "valid_ratio": 0.1,
+  "test_ratio": 0.1,
+  "min_freq": 1,
+  "random_seed": 42
+}
