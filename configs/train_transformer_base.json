@@ -1,0 +1,30 @@
+{
+  "experiment_name": "transformer_base",
+  "model_type": "transformer",
+  "train_path": "data/processed/train.json",
+  "valid_path": "data/processed/valid.json",
+  "vocab_path": "data/processed/vocab.json",
+  "checkpoint_dir": "checkpoints",
+  "best_checkpoint_path": "checkpoints/transformer_base_best.pt",
+  "log_path": "outputs/logs/train_transformer_base_log.csv",
+  "loss_curve_path": "outputs/figures/transformer_base_loss_curve.png",
+  "hparam_results_path": "outputs/metrics/transformer_hparam_results.csv",
+  "model": {
+    "d_model": 256,
+    "num_heads": 4,
+    "num_layers": 4,
+    "dim_feedforward": 1024,
+    "dropout": 0.1,
+    "max_seq_len": 128
+  },
+  "train": {
+    "batch_size": 128,
+    "epochs": 30,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "early_stop_patience": 5,
+    "device": "auto",
+    "random_seed": 42
+  }
+}

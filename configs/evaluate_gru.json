@@ -3,7 +3,8 @@
   "test_path": "data/processed/test.json",
   "vocab_path": "data/processed/vocab.json",
   "metrics_path": "outputs/metrics/gru_metrics.json",
-  "num_generate_samples": 200,
+  "batch_size": 128,
+  "num_generate_samples": 50,
   "temperature": 1.0,
   "top_k": 20,
   "device": "auto"

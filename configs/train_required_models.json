@@ -1,0 +1,30 @@
+{
+  "stop_on_failure": true,
+  "tasks": [
+    {
+      "name": "GRU",
+      "script": "src/train_gru.py",
+      "config": "configs/train_gru.json"
+    },
+    {
+      "name": "LSTM",
+      "script": "src/train_lstm.py",
+      "config": "configs/train_lstm.json"
+    },
+    {
+      "name": "Transformer Small",
+      "script": "src/train_transformer.py",
+      "config": "configs/train_transformer_small.json"
+    },
+    {
+      "name": "Transformer Base",
+      "script": "src/train_transformer.py",
+      "config": "configs/train_transformer_base.json"
+    },
+    {
+      "name": "Transformer Deep",
+      "script": "src/train_transformer.py",
+      "config": "configs/train_transformer_deep.json"
+    }
+  ]
+}

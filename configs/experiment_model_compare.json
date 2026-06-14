@@ -1,0 +1,27 @@
+{
+  "vocab_path": "data/processed/vocab.json",
+  "test_path": "data/processed/test.json",
+  "device": "auto",
+  "batch_size": 128,
+  "temperature": 1.0,
+  "top_k": 20,
+  "num_samples": 100,
+  "continue_condition": "春风又绿江南岸",
+  "acrostic_condition": "春江花月",
+  "models": [
+    {
+      "name": "GRU-best",
+      "checkpoint_path": "checkpoints/gru_best.pt"
+    },
+    {
+      "name": "LSTM-best",
+      "checkpoint_path": "checkpoints/lstm_best.pt"
+    },
+    {
+      "name": "Transformer-best",
+      "checkpoint_path": "checkpoints/transformer_deep_best.pt"
+    }
+  ],
+  "output_csv_path": "outputs/metrics/model_compare.csv",
+  "output_samples_path": "outputs/samples/model_compare_samples.json"
+}

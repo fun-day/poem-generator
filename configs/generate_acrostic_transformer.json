@@ -1,0 +1,12 @@
+{
+  "mode": "acrostic",
+  "condition": "我卢家豪",
+  "checkpoint_path": "checkpoints/transformer_deep_best.pt",
+  "vocab_path": "data/processed/vocab.json",
+  "output_txt_path": "outputs/samples/acrostic_transformer_samples.txt",
+  "output_json_path": "outputs/samples/acrostic_transformer_samples.json",
+  "num_samples": 5,
+  "temperature": 1.0,
+  "top_k": 20,
+  "device": "auto"
+}

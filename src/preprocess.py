@@ -39,12 +39,53 @@ def extract_sentences_from_obj(obj: Any) -> list[str]:
     return sentences
 
 
+def split_sentences(text: str) -> list[str]:
+    sentences: list[str] = []
+    for part in SPLIT_RE.split(text.strip()):
+        sent = clean_sentence(part)
+        if sent:
+            sentences.append(sent)
+    return sentences
+
+
+def sentences_to_qiyan_jueju(sentences: list[str]) -> list[str] | None:
+    if len(sentences) == 4 and all(len(line) == 7 for line in sentences):
+        return sentences
+    return None
+
+
+def extract_poems_from_obj(obj: Any) -> list[list[str]]:
+    poems: list[list[str]] = []
+    if isinstance(obj, dict):
+        for key in ("paragraphs", "content", "poem", "text", "sentences"):
+            if key not in obj:
+                continue
+            value = obj[key]
+            if isinstance(value, list) and all(isinstance(item, str) for item in value):
+                poem = sentences_to_qiyan_jueju([clean_sentence(item) for item in value])
+                if poem:
+                    poems.append(poem)
+            elif isinstance(value, str):
+                poem = sentences_to_qiyan_jueju(split_sentences(value))
+                if poem:
+                    poems.append(poem)
+            else:
+                poems.extend(extract_poems_from_obj(value))
+    elif isinstance(obj, list):
+        for item in obj:
+            poems.extend(extract_poems_from_obj(item))
+    elif isinstance(obj, str):
+        poem = sentences_to_qiyan_jueju(split_sentences(obj))
+        if poem:
+            poems.append(poem)
+    return poems
+
+
 def try_parse_json_text(text: str) -> list[list[str]]:
     poems: list[list[str]] = []
     try:
         obj = json.loads(text)
-        sentences = extract_sentences_from_obj(obj)
-        poems.extend(group_qiyan(sentences))
+        poems.extend(extract_poems_from_obj(obj))
     except json.JSONDecodeError:
         pass
 
@@ -56,27 +97,25 @@ def try_parse_json_text(text: str) -> list[list[str]]:
             obj = json.loads(line)
         except json.JSONDecodeError:
             continue
-        sentences = extract_sentences_from_obj(obj)
-        poems.extend(group_qiyan(sentences))
+        poems.extend(extract_poems_from_obj(obj))
     return poems
 
 
-def extract_text_sentences(text: str) -> list[str]:
-    sentences: list[str] = []
+def extract_text_poems(text: str) -> list[list[str]]:
+    poems: list[list[str]] = []
     for raw_line in text.splitlines():
         if not CHINESE_RE.search(raw_line):
             continue
-        for part in SPLIT_RE.split(raw_line.strip()):
-            sent = clean_sentence(part)
-            if sent:
-                sentences.append(sent)
-    return sentences
+        poem = sentences_to_qiyan_jueju(split_sentences(raw_line))
+        if poem:
+            poems.append(poem)
+    return poems
 
 
 def group_qiyan(sentences: list[str]) -> list[list[str]]:
     candidates: list[list[str]] = []
     clean = [s for s in sentences if len(s) == 7]
-    for i in range(0, len(clean) - 3):
+    for i in range(0, len(clean) - 3, 4):
         poem = clean[i : i + 4]
         if all(len(line) == 7 for line in poem):
             candidates.append(poem)
@@ -115,7 +154,7 @@ def main() -> None:
 
     text = read_text_auto(raw_path)
     poems = try_parse_json_text(text)
-    poems.extend(group_qiyan(extract_text_sentences(text)))
+    poems.extend(extract_text_poems(text))
     poems = deduplicate(poems)
     if not poems:
         raise ValueError("No valid seven-character quatrains found. Please check raw data format.")

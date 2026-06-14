@@ -1,0 +1,44 @@
+{
+  "checkpoint_path": "checkpoints/transformer_deep_best.pt",
+  "vocab_path": "data/processed/vocab.json",
+  "device": "auto",
+  "num_samples": 50,
+  "temperature": 1.0,
+  "top_k": 20,
+  "strategy": "sample",
+  "raw_max_steps": 40,
+  "continue_condition": "春风又绿江南岸",
+  "acrostic_condition": "春江花月",
+  "variants": [
+    {
+      "name": "C1",
+      "description": "no constraints",
+      "force_length": false,
+      "force_condition": false,
+      "filter_invalid": false
+    },
+    {
+      "name": "C2",
+      "description": "length constraint only",
+      "force_length": true,
+      "force_condition": false,
+      "filter_invalid": false
+    },
+    {
+      "name": "C3",
+      "description": "length plus condition constraints",
+      "force_length": true,
+      "force_condition": true,
+      "filter_invalid": false
+    },
+    {
+      "name": "C4",
+      "description": "length plus condition constraints plus invalid character filtering",
+      "force_length": true,
+      "force_condition": true,
+      "filter_invalid": true
+    }
+  ],
+  "output_csv_path": "outputs/metrics/constraint_ablation.csv",
+  "output_samples_path": "outputs/samples/constraint_ablation_samples.json"
+}

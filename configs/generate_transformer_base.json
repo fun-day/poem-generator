@@ -1,0 +1,15 @@
+{
+  "model_name": "Transformer-base",
+  "checkpoint_path": "checkpoints/transformer_base_best.pt",
+  "vocab_path": "data/processed/vocab.json",
+  "output_path": "outputs/samples/transformer_base_samples.txt",
+  "output_json_path": "outputs/samples/transformer_base_samples.json",
+  "continue_condition": "春风又绿江南岸",
+  "acrostic_condition": "春江花月",
+  "num_samples": 5,
+  "max_chars": 28,
+  "temperature": 1.0,
+  "top_k": 20,
+  "strategy": "top-k",
+  "device": "auto"
+}

@@ -3,3 +3,5 @@ numpy
 tqdm
 matplotlib
 requests
+streamlit
+pandas

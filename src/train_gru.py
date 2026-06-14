@@ -19,7 +19,6 @@ from src.model_gru import GRULanguageModel
 from src.utils import ensure_dir, ensure_parent, get_device, load_json, safe_ppl, set_seed
 from src.vocab import CharVocab
 
-
 def run_epoch(model, loader, criterion, device, optimizer=None, grad_clip: float = 1.0) -> float:
     is_train = optimizer is not None
     model.train(is_train)

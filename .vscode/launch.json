@@ -6,6 +6,7 @@
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/src/download_data.py",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal"
     },
     {
@@ -14,6 +15,7 @@
       "request": "launch",
       "program": "${workspaceFolder}/src/preprocess.py",
       "args": ["--config", "${workspaceFolder}/configs/preprocess.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal"
     },
     {
@@ -22,6 +24,52 @@
       "request": "launch",
       "program": "${workspaceFolder}/src/train_gru.py",
       "args": ["--config", "${workspaceFolder}/configs/train_gru.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Train LSTM",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/train_lstm.py",
+      "args": ["--config", "${workspaceFolder}/configs/train_lstm.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Train Transformer Small",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/train_transformer.py",
+      "args": ["--config", "${workspaceFolder}/configs/train_transformer_small.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Train Transformer Base",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/train_transformer.py",
+      "args": ["--config", "${workspaceFolder}/configs/train_transformer_base.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Train Transformer Deep",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/train_transformer.py",
+      "args": ["--config", "${workspaceFolder}/configs/train_transformer_deep.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Train Required Models",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/train_required_models.py",
+      "args": ["--config", "${workspaceFolder}/configs/train_required_models.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal"
     },
     {
@@ -30,30 +78,120 @@
       "request": "launch",
       "program": "${workspaceFolder}/src/evaluate.py",
       "args": ["--config", "${workspaceFolder}/configs/evaluate_gru.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal"
     },
     {
-      "name": "Generate GRU Samples",
+      "name": "Evaluate LSTM",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/src/generate.py",
-      "args": ["--config", "${workspaceFolder}/configs/generate_gru.json"],
+      "program": "${workspaceFolder}/src/evaluate.py",
+      "args": ["--config", "${workspaceFolder}/configs/evaluate_lstm.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal"
     },
     {
-      "name": "Generate Continue GRU",
+      "name": "Evaluate Transformer Deep",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/src/generate.py",
-      "args": ["--config", "${workspaceFolder}/configs/generate_continue_gru.json"],
+      "program": "${workspaceFolder}/src/evaluate.py",
+      "args": ["--config", "${workspaceFolder}/configs/evaluate_transformer_deep.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal"
     },
     {
-      "name": "Generate Acrostic GRU",
+      "name": "Generate LSTM Samples",
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/src/generate.py",
-      "args": ["--config", "${workspaceFolder}/configs/generate_acrostic_gru.json"],
+      "args": ["--config", "${workspaceFolder}/configs/generate_lstm.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Generate Transformer Small Samples",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/generate.py",
+      "args": ["--config", "${workspaceFolder}/configs/generate_transformer_small.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Generate Transformer Base Samples",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/generate.py",
+      "args": ["--config", "${workspaceFolder}/configs/generate_transformer_base.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Generate Transformer Best Samples",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/generate.py",
+      "args": ["--config", "${workspaceFolder}/configs/generate_transformer.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Generate Continue Transformer",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/generate.py",
+      "args": ["--config", "${workspaceFolder}/configs/generate_continue_transformer.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Generate Acrostic Transformer",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/generate.py",
+      "args": ["--config", "${workspaceFolder}/configs/generate_acrostic_transformer.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Experiment Model Compare",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/experiment_model_compare.py",
+      "args": ["--config", "${workspaceFolder}/configs/experiment_model_compare.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Experiment Transformer Sampling",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/experiment_sampling_transformer.py",
+      "args": ["--config", "${workspaceFolder}/configs/experiment_sampling_transformer.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Experiment Constraint Ablation",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/experiment_constraint_ablation.py",
+      "args": ["--config", "${workspaceFolder}/configs/experiment_constraint_ablation.json"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Streamlit App",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": [
+        "run",
+        "${workspaceFolder}/app/streamlit_app.py",
+        "--server.runOnSave=false",
+        "--server.fileWatcherType=none"
+      ],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal"
     },
     {
@@ -61,6 +199,7 @@
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/main_check.py",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "console": "integratedTerminal"
     }
   ]

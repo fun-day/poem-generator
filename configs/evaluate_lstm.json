@@ -1,0 +1,11 @@
+{
+  "checkpoint_path": "checkpoints/lstm_best.pt",
+  "test_path": "data/processed/test.json",
+  "vocab_path": "data/processed/vocab.json",
+  "metrics_path": "outputs/metrics/lstm_metrics.json",
+  "batch_size": 128,
+  "num_generate_samples": 50,
+  "temperature": 1.0,
+  "top_k": 20,
+  "device": "auto"
+}

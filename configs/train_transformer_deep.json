@@ -1,0 +1,30 @@
+{
+  "experiment_name": "transformer_deep",
+  "model_type": "transformer",
+  "train_path": "data/processed/train.json",
+  "valid_path": "data/processed/valid.json",
+  "vocab_path": "data/processed/vocab.json",
+  "checkpoint_dir": "checkpoints",
+  "best_checkpoint_path": "checkpoints/transformer_deep_best.pt",
+  "log_path": "outputs/logs/train_transformer_deep_log.csv",
+  "loss_curve_path": "outputs/figures/transformer_deep_loss_curve.png",
+  "hparam_results_path": "outputs/metrics/transformer_hparam_results.csv",
+  "model": {
+    "d_model": 256,
+    "num_heads": 8,
+    "num_layers": 6,
+    "dim_feedforward": 1024,
+    "dropout": 0.2,
+    "max_seq_len": 128
+  },
+  "train": {
+    "batch_size": 128,
+    "epochs": 30,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "early_stop_patience": 5,
+    "device": "auto",
+    "random_seed": 42
+  }
+}

@@ -17,6 +17,7 @@ from src.metrics import (
     satisfies_acrostic_condition,
     satisfies_continue_condition,
 )
+from src.model_factory import load_checkpoint_model
 from src.model_gru import GRULanguageModel
 from src.utils import ensure_parent, get_device, is_chinese_char, load_json, save_json
 from src.vocab import CharVocab
@@ -154,10 +155,8 @@ def generate_acrostic(
 
 
 def load_model_and_vocab(checkpoint_path: str | Path, vocab_path: str | Path, device_name: str):
-    device = get_device(device_name)
-    vocab = CharVocab.from_dict(load_json(resolve_path(vocab_path)))
-    checkpoint = torch.load(resolve_path(checkpoint_path), map_location=device)
-    return build_model_from_checkpoint(checkpoint, vocab, device), vocab, device
+    model, vocab, device, _, _ = load_checkpoint_model(checkpoint_path, vocab_path, device_name)
+    return model, vocab, device
 
 
 def generate_by_mode(
@@ -219,7 +218,7 @@ def save_sample_records(records: list[dict[str, Any]], txt_path: str | Path, jso
 
 
 def main() -> None:
-    args = parse_config_arg("configs/generate_gru.json")
+    args = parse_config_arg("configs/generate_transformer.json")
     cfg = load_config(args.config)
     model, vocab, device = load_model_and_vocab(cfg["checkpoint_path"], cfg["vocab_path"], cfg["device"])
     records = [_sample_record(i, cfg, generate_by_mode(model, vocab, device, cfg)) for i in range(1, cfg["num_samples"] + 1)]

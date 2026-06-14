@@ -9,9 +9,37 @@ if __package__ is None or __package__ == "":
 from src.config import project_root
 from src.utils import ensure_parent
 
-DATA_URLS = [
-    "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/master/%E5%85%A8%E5%94%90%E8%AF%97/poet.tang.0.json"
-]
+DATASET_PAGE_URL = "https://dicalab-scu.github.io/nlp/post/ancient-poems-dataset/"
+GOOGLE_DRIVE_FILE_ID = "1YcP6B28KsOwacr7C_j1tcstkA-QtPd61"
+GOOGLE_DRIVE_DOWNLOAD_URL = "https://drive.google.com/uc?export=download"
+
+
+def _google_drive_confirm_token(response) -> str | None:
+    for key, value in response.cookies.items():
+        if key.startswith("download_warning"):
+            return value
+    return None
+
+
+def download_from_google_drive(file_id: str, target: Path) -> bool:
+    import requests
+
+    with requests.Session() as session:
+        params = {"id": file_id}
+        response = session.get(GOOGLE_DRIVE_DOWNLOAD_URL, params=params, timeout=30)
+        print(f"Google Drive response: HTTP {response.status_code}, content-type={response.headers.get('content-type', 'unknown')}")
+        token = _google_drive_confirm_token(response)
+        if token:
+            params["confirm"] = token
+            response = session.get(GOOGLE_DRIVE_DOWNLOAD_URL, params=params, timeout=30)
+            print(f"Google Drive confirmed response: HTTP {response.status_code}, content-type={response.headers.get('content-type', 'unknown')}")
+        if response.ok and response.content.strip():
+            if b"<html" in response.content[:1024].lower():
+                print("Google Drive returned an HTML page instead of the dataset file.")
+                return False
+            target.write_bytes(response.content)
+            return True
+    return False
 
 
 def main() -> None:
@@ -22,19 +50,17 @@ def main() -> None:
         return
 
     try:
-        import requests
-
-        for url in DATA_URLS:
-            print(f"Trying download: {url}")
-            resp = requests.get(url, timeout=30)
-            if resp.ok and resp.text.strip():
-                target.write_text(resp.text, encoding="utf-8")
-                print(f"Downloaded data to {target}")
-                return
+        print(f"Dataset page: {DATASET_PAGE_URL}")
+        print(f"Trying download from Google Drive file id: {GOOGLE_DRIVE_FILE_ID}")
+        if download_from_google_drive(GOOGLE_DRIVE_FILE_ID, target):
+            print(f"Downloaded data to {target}")
+            return
     except Exception as exc:
         print(f"Automatic download failed: {exc}")
 
-    print("Please manually place chinese_poem.txt at:")
+    print("Please download chinese_poem.txt from:")
+    print(DATASET_PAGE_URL)
+    print("Then manually place it at:")
     print(target)
 
 
