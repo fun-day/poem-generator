@@ -14,6 +14,7 @@ from src.vocab import CharVocab
 
 
 def infer_model_type(config: dict[str, Any], checkpoint_path: str | Path | None = None) -> str:
+    """根据配置或 checkpoint 路径推断模型类型。"""
     model_type = config.get("model_type")
     if model_type:
         return str(model_type).lower()
@@ -28,6 +29,7 @@ def infer_model_type(config: dict[str, Any], checkpoint_path: str | Path | None 
 
 
 def build_model(model_type: str, model_cfg: dict[str, Any], vocab: CharVocab) -> torch.nn.Module:
+    """按照模型类型和配置构建对应的神经网络。"""
     model_type = model_type.lower()
     if model_type == "gru":
         return GRULanguageModel(
@@ -62,6 +64,7 @@ def build_model(model_type: str, model_cfg: dict[str, Any], vocab: CharVocab) ->
 
 
 def load_checkpoint_model(checkpoint_path: str | Path, vocab_path: str | Path, device_name: str):
+    """统一加载 checkpoint、词表、模型权重和推理设备。"""
     device = get_device(device_name)
     vocab = CharVocab.from_dict(load_json(resolve_path(vocab_path)))
     checkpoint = torch.load(resolve_path(checkpoint_path), map_location=device)

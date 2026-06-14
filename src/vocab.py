@@ -9,6 +9,8 @@ SPECIAL_TOKENS = ["<PAD>", "<BOS>", "<EOS>", "<UNK>", "<SEP>"]
 
 @dataclass
 class CharVocab:
+    """字符级词表，固定保存特殊 token 的编号。"""
+
     token_to_id: dict[str, int]
     id_to_token: list[str]
 
@@ -39,6 +41,7 @@ class CharVocab:
         return self.token_to_id.get(token, self.unk_id)
 
     def encode_poem(self, poem: list[str]) -> list[int]:
+        """将四句诗编码为 BOS + 句间 SEP + EOS 的 token 序列。"""
         ids = [self.bos_id]
         for i, line in enumerate(poem):
             ids.extend(self.token_id(ch) for ch in line)
@@ -59,6 +62,7 @@ class CharVocab:
 
 
 def build_vocab(poems: list[list[str]], min_freq: int = 1) -> CharVocab:
+    """只根据训练集诗歌构建字符级词表。"""
     counter: Counter[str] = Counter()
     for poem in poems:
         for line in poem:

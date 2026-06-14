@@ -5,6 +5,8 @@ from torch import nn
 
 
 class LSTMLanguageModel(nn.Module):
+    """基于 LSTM 的字符级自回归语言模型。"""
+
     def __init__(self, vocab_size: int, embedding_dim: int, hidden_dim: int, num_layers: int, dropout: float, pad_id: int):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, embedding_dim, padding_idx=pad_id)
@@ -19,6 +21,7 @@ class LSTMLanguageModel(nn.Module):
         self.fc = nn.Linear(hidden_dim, vocab_size)
 
     def forward(self, input_ids: torch.LongTensor) -> torch.FloatTensor:
+        # 返回每个时间步的 logits，供交叉熵逐 token 预测下一个字符。
         x = self.embedding(input_ids)
         output, _ = self.lstm(x)
         return self.fc(self.dropout(output))

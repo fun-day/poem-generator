@@ -20,6 +20,7 @@ from src.utils import ensure_dir, ensure_parent, get_device, load_json, safe_ppl
 from src.vocab import CharVocab
 
 def run_epoch(model, loader, criterion, device, optimizer=None, grad_clip: float = 1.0) -> float:
+    """执行一轮训练或验证，并返回按有效 token 加权的平均 loss。"""
     is_train = optimizer is not None
     model.train(is_train)
     total_loss = 0.0
@@ -30,6 +31,7 @@ def run_epoch(model, loader, criterion, device, optimizer=None, grad_clip: float
             logits = model(inputs)
             loss = criterion(logits.reshape(-1, logits.size(-1)), targets.reshape(-1))
             if is_train:
+                # 循环神经网络训练中容易出现梯度过大，裁剪可以提升稳定性。
                 optimizer.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
@@ -41,6 +43,7 @@ def run_epoch(model, loader, criterion, device, optimizer=None, grad_clip: float
 
 
 def save_loss_curve(rows: list[dict], path: Path) -> None:
+    """保存训练集和验证集 loss 曲线，供实验报告引用。"""
     ensure_parent(path)
     try:
         import matplotlib.pyplot as plt
@@ -101,6 +104,7 @@ def main() -> None:
         print(f"epoch={epoch} train_loss={train_loss:.4f} valid_loss={valid_loss:.4f} valid_ppl={valid_ppl:.2f}")
 
         if valid_loss < best_loss:
+            # 只保存验证集 loss 最低的 checkpoint，后续评测和生成都使用该版本。
             best_loss = valid_loss
             bad_epochs = 0
             ckpt_path = resolve_path(cfg["best_checkpoint_path"])

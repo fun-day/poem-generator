@@ -37,29 +37,51 @@ def main() -> None:
     all_samples: dict = {}
     num_samples = int(cfg["num_samples"])
     for strategy_cfg in cfg["strategies"]:
+        # 每种采样策略都评测无条件、首句续写、藏头诗三种生成模式。
         name = strategy_cfg["name"]
         strategy = strategy_cfg.get("strategy", "sample")
         temperature = float(strategy_cfg.get("temperature", 1.0))
         top_k = strategy_cfg.get("top_k")
+        top_p = strategy_cfg.get("top_p")
         print(f"\n=== {name} ===", flush=True)
         free_poems = [
-            generate_free(model, vocab, device, temperature=temperature, top_k=top_k, strategy=strategy)
+            generate_free(model, vocab, device, temperature=temperature, top_k=top_k, top_p=top_p, strategy=strategy)
             for _ in tqdm(range(num_samples), desc=f"{name} free", leave=True)
         ]
         continue_poems = [
-            generate_continue(model, vocab, device, cfg["continue_condition"], temperature=temperature, top_k=top_k, strategy=strategy)
+            generate_continue(
+                model,
+                vocab,
+                device,
+                cfg["continue_condition"],
+                temperature=temperature,
+                top_k=top_k,
+                top_p=top_p,
+                strategy=strategy,
+            )
             for _ in tqdm(range(num_samples), desc=f"{name} continue", leave=True)
         ]
         acrostic_poems = [
-            generate_acrostic(model, vocab, device, cfg["acrostic_condition"], temperature=temperature, top_k=top_k, strategy=strategy)
+            generate_acrostic(
+                model,
+                vocab,
+                device,
+                cfg["acrostic_condition"],
+                temperature=temperature,
+                top_k=top_k,
+                top_p=top_p,
+                strategy=strategy,
+            )
             for _ in tqdm(range(num_samples), desc=f"{name} acrostic", leave=True)
         ]
         format_rate, _ = format_compliance_rate(free_poems)
+        # 保存可控性指标和多样性指标，便于比较不同采样策略的取舍。
         row = {
             "strategy": name,
             "decoder": strategy,
             "temperature": temperature,
             "top_k": "" if top_k is None else top_k,
+            "top_p": "" if top_p is None else top_p,
             "num_samples": num_samples,
             "free_format_compliance_rate": format_rate,
             "continue_success_rate": sum(check_continue_condition(p, cfg["continue_condition"]) for p in continue_poems) / num_samples,

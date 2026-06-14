@@ -41,17 +41,20 @@ MODEL_GENERATE_CONFIGS = {
 
 
 def resolve_path(path: str | Path) -> Path:
+    """将前端使用的相对路径解析到项目根目录。"""
     path = Path(path)
     return path if path.is_absolute() else PROJECT_ROOT / path
 
 
 @st.cache_resource(show_spinner="正在加载模型...")
 def cached_load_model(model_name: str, device: str = "auto"):
+    """缓存模型加载结果，避免 Streamlit 每次交互都重新读 checkpoint。"""
     checkpoint_path = MODEL_CHECKPOINTS[model_name]
     return load_checkpoint_model(checkpoint_path, VOCAB_PATH, device)
 
 
 def read_csv_or_warn(path: str | Path) -> pd.DataFrame | None:
+    """读取 CSV；如果文件缺失或解析失败，在前端展示提示。"""
     full_path = resolve_path(path)
     if not full_path.exists():
         st.warning(f"文件不存在：{full_path}")
@@ -64,6 +67,7 @@ def read_csv_or_warn(path: str | Path) -> pd.DataFrame | None:
 
 
 def read_json_or_warn(path: str | Path) -> Any | None:
+    """读取 JSON；如果文件缺失或解析失败，在前端展示提示。"""
     full_path = resolve_path(path)
     if not full_path.exists():
         st.warning(f"文件不存在：{full_path}")
@@ -76,6 +80,7 @@ def read_json_or_warn(path: str | Path) -> Any | None:
 
 
 def load_generation_config(model_name: str) -> dict[str, Any]:
+    """读取指定模型对应的生成配置。"""
     config_path = MODEL_GENERATE_CONFIGS[model_name]
     full_path = resolve_path(config_path)
     if not full_path.exists():
@@ -89,6 +94,7 @@ def load_generation_config(model_name: str) -> dict[str, Any]:
 
 
 def save_generation_config(model_name: str, config: dict[str, Any]) -> Path:
+    """将前端修改后的生成参数写回配置文件。"""
     config_path = resolve_path(MODEL_GENERATE_CONFIGS[model_name])
     config_path.parent.mkdir(parents=True, exist_ok=True)
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -96,6 +102,7 @@ def save_generation_config(model_name: str, config: dict[str, Any]) -> Path:
 
 
 def save_frontend_samples(records: list[dict[str, Any]], model_name: str, mode: str) -> tuple[Path, Path]:
+    """保存前端生成结果，便于后续报告引用或复查。"""
     safe_model = model_name.lower().replace("-", "_")
     stem = f"streamlit_{safe_model}_{mode}_samples"
     txt_path = resolve_path(f"outputs/samples/{stem}.txt")
@@ -126,6 +133,7 @@ def list_files(folder: str | Path, pattern: str) -> list[Path]:
 
 
 def validate_condition(mode: str, condition: str) -> tuple[bool, str]:
+    """校验首句续写和藏头诗的输入条件长度。"""
     if mode == "continue":
         if not is_valid_chinese_condition(condition, 7):
             return False, "首句续写条件必须是 7 个中文汉字。"
@@ -136,6 +144,7 @@ def validate_condition(mode: str, condition: str) -> tuple[bool, str]:
 
 
 def poem_metrics(poem: list[str], mode: str, condition: str) -> dict[str, Any]:
+    """计算单首诗在当前模式下的格式、条件和多样性指标。"""
     if mode == "continue":
         condition_ok = check_continue_condition(poem, condition)
     elif mode == "acrostic":
@@ -151,6 +160,7 @@ def poem_metrics(poem: list[str], mode: str, condition: str) -> dict[str, Any]:
 
 
 def aggregate_metrics(poems: list[list[str]], mode: str, condition: str) -> dict[str, Any]:
+    """汇总多首生成诗的平均指标。"""
     if not poems:
         return {
             "format_compliance_rate": 0.0,
@@ -169,6 +179,7 @@ def aggregate_metrics(poems: list[list[str]], mode: str, condition: str) -> dict
 
 
 def render_poem_card(poem: list[str], index: int, mode: str, condition: str) -> None:
+    """在 Streamlit 中渲染一首诗及其自动评测指标。"""
     metrics = poem_metrics(poem, mode, condition)
     with st.container(border=True):
         st.markdown(f"**结果 {index}**")
@@ -181,6 +192,7 @@ def render_poem_card(poem: list[str], index: int, mode: str, condition: str) -> 
 
 
 def render_bar_chart(df: pd.DataFrame, columns: list[str], label_col: str) -> None:
+    """根据指定指标列绘制柱状图。"""
     missing = [col for col in [label_col, *columns] if col not in df.columns]
     if missing:
         st.warning(f"缺少列：{', '.join(missing)}")

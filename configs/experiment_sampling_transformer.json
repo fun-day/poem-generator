@@ -47,6 +47,27 @@
       "strategy": "sample",
       "temperature": 1.0,
       "top_k": 50
+    },
+    {
+      "name": "top_p_0.8",
+      "strategy": "sample",
+      "temperature": 1.0,
+      "top_k": null,
+      "top_p": 0.8
+    },
+    {
+      "name": "top_p_0.9",
+      "strategy": "sample",
+      "temperature": 1.0,
+      "top_k": null,
+      "top_p": 0.9
+    },
+    {
+      "name": "top_p_0.95",
+      "strategy": "sample",
+      "temperature": 1.0,
+      "top_k": null,
+      "top_p": 0.95
     }
   ],
   "output_csv_path": "outputs/metrics/transformer_sampling_compare.csv",

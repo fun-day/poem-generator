@@ -22,6 +22,7 @@ from src.vocab import CharVocab
 
 
 def run_epoch(model, loader, criterion, device, optimizer=None, grad_clip: float = 1.0) -> float:
+    """执行一轮训练或验证，并返回按有效 token 加权的平均 loss。"""
     is_train = optimizer is not None
     model.train(is_train)
     total_loss = 0.0
@@ -32,6 +33,7 @@ def run_epoch(model, loader, criterion, device, optimizer=None, grad_clip: float
             logits = model(inputs)
             loss = criterion(logits.reshape(-1, logits.size(-1)), targets.reshape(-1))
             if is_train:
+                # Transformer 训练前期 loss 可能波动较大，梯度裁剪可以减少不稳定更新。
                 optimizer.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
@@ -43,6 +45,7 @@ def run_epoch(model, loader, criterion, device, optimizer=None, grad_clip: float
 
 
 def update_hparam_results(cfg: dict, rows: list[dict]) -> None:
+    """更新 Transformer 超参数对比表，便于横向比较不同模型规模。"""
     path = resolve_path(cfg["hparam_results_path"])
     ensure_parent(path)
     best = min(rows, key=lambda row: row["valid_loss"])
@@ -63,6 +66,7 @@ def update_hparam_results(cfg: dict, rows: list[dict]) -> None:
     if path.exists() and path.stat().st_size > 0:
         with path.open("r", encoding="utf-8", newline="") as f:
             existing = list(csv.DictReader(f))
+    # 如果同名实验重复运行，则替换旧行；其他 Transformer 实验结果保留。
     existing = [row for row in existing if row.get("experiment_name") != cfg["experiment_name"]]
     existing.append(result)
     with path.open("w", encoding="utf-8", newline="") as f:
@@ -113,6 +117,7 @@ def main() -> None:
         rows.append(row)
         print(f"epoch={epoch} train_loss={train_loss:.4f} valid_loss={valid_loss:.4f} valid_ppl={valid_ppl:.2f}")
         if valid_loss < best_loss:
+            # 保存验证集最优 checkpoint，避免后续脚本依赖完整训练过程。
             best_loss = valid_loss
             bad_epochs = 0
             ckpt_path = resolve_path(cfg["best_checkpoint_path"])

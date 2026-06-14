@@ -22,6 +22,7 @@ def main() -> None:
     all_samples: dict = {}
 
     for model_cfg in cfg["models"]:
+        # 每个模型使用相同测试集、相同采样参数和相同任务条件，保证对比公平。
         ckpt_path = resolve_path(model_cfg["checkpoint_path"])
         if not ckpt_path.exists():
             raise FileNotFoundError(f"Missing checkpoint for {model_cfg['name']}: {ckpt_path}")
@@ -43,6 +44,7 @@ def main() -> None:
             progress_prefix=model_cfg["name"],
         )
         row = {
+            # 同时记录 PPL、格式合规、条件成功率和多样性指标。
             "model": model_cfg["name"],
             "model_type": model_type,
             "checkpoint_path": model_cfg["checkpoint_path"],

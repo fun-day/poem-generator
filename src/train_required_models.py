@@ -15,6 +15,7 @@ from src.utils import load_json
 
 
 def parse_args() -> argparse.Namespace:
+    """解析批量训练脚本的命令行参数。"""
     parser = argparse.ArgumentParser(description="Train all required models for stage-3 experiments.")
     parser.add_argument("--config", default="configs/train_required_models.json", help="Path to batch training config.")
     parser.add_argument("--force", action="store_true", help="Retrain even if the target checkpoint already exists.")
@@ -23,11 +24,13 @@ def parse_args() -> argparse.Namespace:
 
 
 def load_checkpoint_path(config_path: str | Path) -> Path:
+    """从单个训练配置中读取最佳 checkpoint 路径。"""
     cfg = load_json(resolve_path(config_path))
     return resolve_path(cfg["best_checkpoint_path"])
 
 
 def run_task(task: dict[str, Any], force: bool, dry_run: bool) -> bool:
+    """执行一个训练任务；如果 checkpoint 已存在且未强制重训，则跳过。"""
     name = task["name"]
     script = resolve_path(task["script"])
     config_path = task["config"]

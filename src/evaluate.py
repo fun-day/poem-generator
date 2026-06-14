@@ -28,6 +28,7 @@ def main() -> None:
     print(f"Evaluating PPL on {len(test_poems)} test poems...", flush=True)
     test_loss = evaluate_loss(model, test_poems, vocab, device, int(cfg.get("batch_size", 128)))
     print(f"Generating {cfg['num_generate_samples']} poems for format compliance...", flush=True)
+    # 测试集 PPL 衡量语言建模能力，生成样例的格式合规率衡量解码结果质量。
     generated = [
         generate_free(model, vocab, device, temperature=cfg["temperature"], top_k=cfg["top_k"])
         for _ in tqdm(range(cfg["num_generate_samples"]), desc="generate", leave=True)

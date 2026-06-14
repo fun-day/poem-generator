@@ -9,6 +9,7 @@ SPECIAL_TOKEN_RE = re.compile(r"<[^>]+>")
 
 
 def is_valid_qiyan_jueju(poem_lines: list[str]) -> bool:
+    """检查输出是否恰好为四句、每句七个中文字符。"""
     if len(poem_lines) != 4:
         return False
     return all(bool(CHINESE_LINE_RE.fullmatch(line or "")) for line in poem_lines)
@@ -19,10 +20,12 @@ def is_valid_chinese_condition(condition: str, expected_len: int) -> bool:
 
 
 def satisfies_continue_condition(poem_lines: list[str], first_line: str) -> bool:
+    """检查首句续写任务中的硬约束是否满足。"""
     return is_valid_qiyan_jueju(poem_lines) and poem_lines[0] == first_line
 
 
 def satisfies_acrostic_condition(poem_lines: list[str], heads: str) -> bool:
+    """检查藏头诗任务中的硬约束是否满足。"""
     if not is_valid_qiyan_jueju(poem_lines) or not is_valid_chinese_condition(heads, 4):
         return False
     return all(line[0] == head for line, head in zip(poem_lines, heads))
@@ -48,6 +51,7 @@ def char_repetition_rate(poem_lines: list[str]) -> float:
 
 
 def bigram_repetition_rate(poem_lines: list[str]) -> float:
+    """统计相邻双字片段的重复率，数值越低通常重复越少。"""
     text = "".join(poem_lines)
     bigrams = [text[i : i + 2] for i in range(max(len(text) - 1, 0))]
     if not bigrams:
@@ -56,6 +60,7 @@ def bigram_repetition_rate(poem_lines: list[str]) -> float:
 
 
 def unique_char_ratio(poem_lines: list[str]) -> float:
+    """衡量单首生成诗内部的字符多样性。"""
     chars = [ch for ch in _chars(poem_lines) if is_chinese_char(ch)]
     if not chars:
         return 0.0
@@ -63,6 +68,7 @@ def unique_char_ratio(poem_lines: list[str]) -> float:
 
 
 def invalid_token_rate(poem_lines: list[str]) -> float:
+    """统计生成文本中特殊 token 或非中文字符的比例。"""
     text = "".join(poem_lines)
     if not text:
         return 1.0
@@ -84,6 +90,7 @@ def invalid_token_rate(poem_lines: list[str]) -> float:
 
 
 def format_compliance_rate(poems: list[list[str]]) -> tuple[float, int]:
+    """计算满足七言绝句格式的生成诗比例。"""
     if not poems:
         return 0.0, 0
     valid = sum(1 for poem in poems if is_valid_qiyan_jueju(poem))

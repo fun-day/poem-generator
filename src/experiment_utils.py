@@ -25,6 +25,7 @@ from src.utils import ensure_parent, load_json, safe_ppl, save_json
 
 @torch.no_grad()
 def evaluate_loss(model, poems: list[list[str]], vocab, device: torch.device, batch_size: int = 128) -> float:
+    """在指定数据集上评估 next-token 平均交叉熵。"""
     loader = DataLoader(PoemDataset(poems, vocab), batch_size=batch_size, shuffle=False, collate_fn=partial(collate_batch, pad_id=vocab.pad_id))
     criterion = nn.CrossEntropyLoss(ignore_index=vocab.pad_id)
     model.eval()
@@ -41,12 +42,17 @@ def evaluate_loss(model, poems: list[list[str]], vocab, device: torch.device, ba
 
 
 def write_csv(rows: list[dict[str, Any]], path: str | Path) -> None:
+    """写出实验结果 CSV，并保留所有结果行中出现过的字段。"""
     path = resolve_path(path)
     ensure_parent(path)
     if not rows:
         path.write_text("", encoding="utf-8")
         return
-    fieldnames = list(rows[0].keys())
+    fieldnames: list[str] = []
+    for row in rows:
+        for key in row:
+            if key not in fieldnames:
+                fieldnames.append(key)
     with path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
@@ -65,6 +71,7 @@ def evaluate_generation_suite(
     strategy: str = "sample",
     progress_prefix: str = "",
 ) -> tuple[dict[str, float], dict[str, Any]]:
+    """生成无条件、首句续写和藏头诗样例，并汇总自动评测指标。"""
     prefix = f"{progress_prefix} " if progress_prefix else ""
     free_poems = [
         generate_free(model, vocab, device, temperature=temperature, top_k=top_k, strategy=strategy)

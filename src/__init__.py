@@ -1,1 +1,1 @@
-"""Seven-character quatrain generation package."""
+"""七言绝句生成项目源码包。"""

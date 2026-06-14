@@ -19,10 +19,12 @@ SPLIT_RE = re.compile(r"[，。！？；、,.!?;\s]+")
 
 
 def clean_sentence(text: str) -> str:
+    """从原始句子片段中只保留中文字符。"""
     return "".join(CHINESE_RE.findall(text))
 
 
 def extract_sentences_from_obj(obj: Any) -> list[str]:
+    """递归解析常见诗歌 JSON 字段，并收集清洗后的句子片段。"""
     sentences: list[str] = []
     if isinstance(obj, dict):
         for key in ("paragraphs", "content", "poem", "text", "sentences"):
@@ -40,6 +42,7 @@ def extract_sentences_from_obj(obj: Any) -> list[str]:
 
 
 def split_sentences(text: str) -> list[str]:
+    """按标点和空白切分原始文本，并保留非空中文句子。"""
     sentences: list[str] = []
     for part in SPLIT_RE.split(text.strip()):
         sent = clean_sentence(part)
@@ -49,12 +52,14 @@ def split_sentences(text: str) -> list[str]:
 
 
 def sentences_to_qiyan_jueju(sentences: list[str]) -> list[str] | None:
+    """只有恰好四句且每句七个中文字符时，才返回一首七言绝句。"""
     if len(sentences) == 4 and all(len(line) == 7 for line in sentences):
         return sentences
     return None
 
 
 def extract_poems_from_obj(obj: Any) -> list[list[str]]:
+    """从嵌套的 JSON、列表或字符串中提取七言绝句。"""
     poems: list[list[str]] = []
     if isinstance(obj, dict):
         for key in ("paragraphs", "content", "poem", "text", "sentences"):
@@ -82,6 +87,7 @@ def extract_poems_from_obj(obj: Any) -> list[list[str]]:
 
 
 def try_parse_json_text(text: str) -> list[list[str]]:
+    """同时尝试整文件 JSON 和 JSON Lines 解析，以兼容不同原始数据格式。"""
     poems: list[list[str]] = []
     try:
         obj = json.loads(text)
@@ -102,6 +108,7 @@ def try_parse_json_text(text: str) -> list[list[str]]:
 
 
 def extract_text_poems(text: str) -> list[list[str]]:
+    """从普通文本中提取诗歌，假设每行可能包含一首完整诗。"""
     poems: list[list[str]] = []
     for raw_line in text.splitlines():
         if not CHINESE_RE.search(raw_line):
@@ -113,6 +120,7 @@ def extract_text_poems(text: str) -> list[list[str]]:
 
 
 def group_qiyan(sentences: list[str]) -> list[list[str]]:
+    """将连续的七字句按四句一组组合为候选七言绝句。"""
     candidates: list[list[str]] = []
     clean = [s for s in sentences if len(s) == 7]
     for i in range(0, len(clean) - 3, 4):
@@ -123,6 +131,7 @@ def group_qiyan(sentences: list[str]) -> list[list[str]]:
 
 
 def deduplicate(poems: list[list[str]]) -> list[list[str]]:
+    """去除重复诗歌，同时保留首次出现的顺序。"""
     seen: set[tuple[str, ...]] = set()
     result: list[list[str]] = []
     for poem in poems:
@@ -134,6 +143,7 @@ def deduplicate(poems: list[list[str]]) -> list[list[str]]:
 
 
 def split_data(poems: list[list[str]], train_ratio: float, valid_ratio: float, seed: int) -> tuple[list, list, list]:
+    """用固定随机种子打乱一次，并划分训练集、验证集和测试集。"""
     rng = random.Random(seed)
     poems = list(poems)
     rng.shuffle(poems)
@@ -153,6 +163,7 @@ def main() -> None:
         raise FileNotFoundError(f"Raw data not found: {raw_path}. Please put chinese_poem.txt here first.")
 
     text = read_text_auto(raw_path)
+    # 优先按结构化数据解析，再回退到普通文本行解析。
     poems = try_parse_json_text(text)
     poems.extend(extract_text_poems(text))
     poems = deduplicate(poems)

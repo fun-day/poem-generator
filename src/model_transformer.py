@@ -7,6 +7,8 @@ from torch import nn
 
 
 class TransformerLanguageModel(nn.Module):
+    """通过因果掩码实现“仅解码器”行为的 Transformer 语言模型。"""
+
     def __init__(
         self,
         vocab_size: int,
@@ -40,6 +42,7 @@ class TransformerLanguageModel(nn.Module):
         positions = torch.arange(seq_len, device=input_ids.device).unsqueeze(0).expand(batch_size, seq_len)
         x = self.token_embedding(input_ids) * math.sqrt(self.d_model)
         x = self.dropout(x + self.position_embedding(positions))
+        # 上三角因果掩码阻止当前位置看到未来 token。
         causal_mask = torch.triu(torch.ones(seq_len, seq_len, device=input_ids.device, dtype=torch.bool), diagonal=1)
         padding_mask = input_ids.eq(self.pad_id)
         output = self.transformer(x, mask=causal_mask, src_key_padding_mask=padding_mask)

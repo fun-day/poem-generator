@@ -22,6 +22,7 @@ from src.model_factory import load_checkpoint_model
 
 
 def generate_raw_unconstrained(model, vocab, device, *, temperature: float, top_k: int | None, strategy: str, max_steps: int) -> list[str]:
+    """无约束生成：允许模型自由产生特殊 token 或非中文字符。"""
     ids = [vocab.bos_id]
     tokens: list[str] = []
     for _ in range(max_steps):
@@ -44,6 +45,7 @@ def generate_raw_unconstrained(model, vocab, device, *, temperature: float, top_
 
 
 def generate_length_only(model, vocab, device, *, temperature: float, top_k: int | None, strategy: str, max_chars: int = 28) -> list[str]:
+    """仅长度约束：强制输出 28 个 token，但不约束条件和非法字符。"""
     ids = [vocab.bos_id]
     tokens: list[str] = []
     for _ in range(max_chars):
@@ -64,6 +66,7 @@ def generate_length_only(model, vocab, device, *, temperature: float, top_k: int
 
 
 def generate_ablation_poem(model, vocab, device, mode: str, condition: str, variant: dict, cfg: dict) -> list[str]:
+    """根据消融配置组合长度约束、条件约束和非法字符过滤。"""
     temperature = float(cfg["temperature"])
     top_k = cfg["top_k"]
     strategy = cfg.get("strategy", "sample")
@@ -102,6 +105,7 @@ def main() -> None:
     all_samples: dict = {}
     num_samples = int(cfg["num_samples"])
     for variant in cfg["variants"]:
+        # 同一组约束同时测试首句续写和藏头诗，观察约束对两类任务的影响。
         name = variant["name"]
         print(f"\n=== {name}: {variant['description']} ===", flush=True)
         continue_poems = [
